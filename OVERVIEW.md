@@ -28,7 +28,8 @@ Configure in Settings → Plugins → Obsidian Notes, or the settings button in 
   probe yields an empty list, not an error.
 
 A path that does not exist or is not a directory is greyed out with a reason and does not
-affect other vaults. Settings are stored per host.
+affect other vaults. Settings are stored per host. Saved manual entries show a number
+and folder name, not the full path. Check the number before removing a duplicate name.
 
 ## Capabilities
 
@@ -91,6 +92,11 @@ no network calls, has no telemetry and handles no credentials. Rendering is perf
 Markdown component: opening a note that contains remote `http(s)` images causes the Paseo client
 to fetch those image URLs at render time, contacting the remote image hosts. Notes without
 remote images contact nothing beyond the local daemon.
+
+The community buttons open the project's issue form or pull request list on GitHub
+only when selected. The links do not include vault paths, searches or note content.
+Copying a path places the full note path on the device clipboard only on request.
+
 Command Center (⌘K) offers a global "open Obsidian Notes" entry.
 
 ## Known limitations
@@ -112,8 +118,9 @@ Command Center (⌘K) offers a global "open Obsidian Notes" entry.
 - Horizontal scrolling and column resizing are web-only for resizing; on native the list
   scrolls horizontally via a measured pixel-width horizontal container (single-line names stay
   fully reachable); native column widths are fixed.
-- The interface is bilingual (English and Simplified Chinese) following the app language;
-  server error codes are mapped to localized messages.
+- The interface follows Paseo's language: English, Simplified Chinese, or French, with
+  English as the fallback. The plugin translates recognized server error codes;
+  other errors use a generic localized message instead of displaying raw details.
 - No file watching; use refresh after external edits.
 - Each remote machine needs its own install and its own plugin enable switch in
   Settings → Plugins; daemon version must satisfy the manifest requirements.

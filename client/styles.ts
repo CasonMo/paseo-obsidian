@@ -104,7 +104,7 @@ export function createStyles(theme: PluginScreenProps["theme"], compact: boolean
     },
     communityBody: { flex: 1, minWidth: compact ? "100%" : 240, flexDirection: "row", alignItems: "center", gap: 8 },
     communityText: { flex: 1, fontSize: 12, color: theme.colors.foreground, lineHeight: 18 },
-    communityTitle: { color: theme.colors.accent, fontWeight: "700" },
+    communityTitle: { color: theme.colors.foreground, fontWeight: "700" },
     communityActions: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
     communityAction: {
       minHeight: 34,
@@ -114,7 +114,7 @@ export function createStyles(theme: PluginScreenProps["theme"], compact: boolean
       borderRadius: 6,
       backgroundColor: theme.colors.surface1,
     },
-    communityActionText: { fontSize: 11, fontWeight: "600", color: theme.colors.accent },
+    communityActionText: { fontSize: 11, fontWeight: "600", color: theme.colors.foreground },
     communityDismiss: { minWidth: 28, minHeight: 28, alignItems: "center", justifyContent: "center", paddingHorizontal: 4, paddingVertical: 2 },
     communityDismissText: { fontSize: 12, color: theme.colors.foregroundMuted },
     emptyText: { fontSize: 13, color: theme.colors.foregroundMuted, textAlign: "center" },

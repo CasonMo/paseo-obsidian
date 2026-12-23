@@ -13,7 +13,7 @@
 - **Vault 路径**：手工添加绝对路径，支持 `~/` 开头，最多 20 条。服务器上没有装 Obsidian 时，用这里填同步过去的 markdown 目录。
 - **自动发现**：读本机 Obsidian 注册表（macOS 为 `~/Library/Application Support/obsidian/obsidian.json`，Linux 为 `$XDG_CONFIG_HOME/obsidian/obsidian.json` 或 `~/.config/obsidian/obsidian.json`，Windows 为 `%APPDATA%/obsidian/obsidian.json`），自动列出 Obsidian 记录过的 vault。探测失败或没装 Obsidian 时为空，不报错。
 
-路径不存在或不是目录时，该 vault 在列表中灰显并给出原因，不影响其他 vault。设置按主机保存，互不串。
+路径不存在或不是目录时，该 vault 在列表中灰显并给出原因，不影响其他 vault。设置按主机保存。已保存的手动路径仅显示序号和目录名，移除同名目录前请核对序号。
 
 ## 能力
 
@@ -41,6 +41,8 @@
 
 本地 vault 的图片字节通过插件的二进制 RPC 从 daemon 传到客户端，在客户端转成 data URL 内联进 markdown，这部分不经过任何第三方服务。插件自身代码不发任何网络请求、没有 telemetry、不处理凭据。渲染由 Paseo 的 Markdown 组件完成：打开含远程 `http(s)` 图片的笔记时，Paseo 客户端会在渲染时请求这些图片 URL，即联系远程图片主机；不含远程图片的笔记只与本地 daemon 通信。
 
+仅当你点击社区按钮时，才会打开 GitHub 上的项目问题提交页或拉取请求列表。链接不附带笔记库路径、搜索词或笔记内容。仅当你主动复制路径时，笔记的完整路径才会写入设备剪贴板。
+
 - 目录树使用全量笔记路径构建（不受「最近」视图的 1000 条上限影响）；「最近」视图按 mtime 取前 1000 条并标注截断。
 - Command Center（⌘K）提供「打开 Obsidian 笔记」全局入口。
 
@@ -55,6 +57,6 @@
 - 单篇笔记正文上限 2MB；单张图片上限 8MB，每篇最多内联 40 张图；超出部分显示占位说明而不是静默丢弃。
 - SVG 图片只在桌面与 web 端显示，Paseo 在 iOS/Android 端会剥离 SVG。
 - 横向滚动：web 端列表自身 overflowX；native 端用实测像素宽度的横向容器（单行名仍可滚到全名）；列宽拖拽仅 web，native 列宽固定。
-- 界面双语（英文/简体中文）随 app 语言切换；server 错误码映射为本地化文案。
+- 界面随 Paseo 的语言设置切换，支持英文、简体中文和法文，其他语言回退到英文。插件翻译已识别的服务端错误码，其他错误只显示本地化的通用提示，不显示原始错误信息。
 - 不监听文件变化，笔记更新后用「刷新」按钮重读。
 - 远程机器需要各自安装本插件并在该机器的 Settings → Plugins 打开插件总开关；daemon 版本需满足 manifest 的 requirements。

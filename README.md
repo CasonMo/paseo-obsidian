@@ -31,8 +31,9 @@ the Paseo platform mark. See `OVERVIEW.md` for the full disclaimer.
   collapse states, expanded folders, column widths) remembered per device.
 - Single-line note names with horizontal scrolling on web (hover shows the full name) and
   on native (measured pixel-width horizontal container); column resizing is web-only.
-- Bilingual interface (English / Simplified Chinese) following the app language.
-- Command Center (⌘K) entry: "打开 Obsidian 笔记".
+- The interface follows Paseo's language: English, Simplified Chinese, or French.
+- Command Center (⌘K) entry: “Open Obsidian Notes” in English, “打开 Obsidian 笔记” in
+  Simplified Chinese, or “Ouvrir Notes Obsidian” in French.
 
 ## Setup
 
@@ -46,7 +47,9 @@ paseo plugin install /absolute/path/to/paseo-obsidian
 
 Enable plugins on each daemon (Settings → Plugins), then open the sidebar entry and add
 vault paths in the plugin settings. Remote daemons need their own install and their own
-vault paths; the screen's host picker switches between machines.
+vault paths; the screen's host picker switches between machines. Saved manual entries
+show their position and folder name rather than the full path. Check the position
+before removing entries with identical folder names.
 
 ## Usage
 
@@ -65,6 +68,11 @@ npm install
 npm run typecheck
 npm run smoke
 ```
+
+After editing `tools/i18n-*.json`, run `node tools/i18n-build.mjs` to regenerate
+`client/i18n-resources.ts`. Each language needs its own plural forms: for example,
+French uses `_one`, `_many` and `_other`, while Simplified Chinese uses only `_other`.
+`npm run smoke` checks the generated file, plural forms, and SDK placeholder validation.
 
 `scripts/smoke.ts` builds throwaway vaults with `mkdtemp` and asserts path containment,
 symlink-escape rejection, read-only source constraints, search/tag/fuzzy behavior, and

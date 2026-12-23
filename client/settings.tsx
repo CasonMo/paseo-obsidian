@@ -15,7 +15,7 @@ import { Pressable, Text, View } from "react-native";
 import { obsidianSettings } from "../shared/contracts";
 import type { ObsidianSettingsValues } from "../shared/contracts";
 import { useInvalidateObsidian } from "./data";
-import { errorText, useT } from "./i18n";
+import { errorText, useT, vaultName } from "./i18n";
 
 const MAX_VAULT_PATHS = 20;
 
@@ -178,18 +178,21 @@ export function ObsidianSettingsScreen({ theme, onBack }: PluginSurfaceProps & {
           {values.vaultPaths.length === 0 ? (
             <SettingsRow label={t("settings.noPaths")} hint={t("settings.noPathsHint")} />
           ) : (
-            values.vaultPaths.map((vaultPath, index) => (
-              <SettingsRow key={vaultPath} label={vaultPath}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t("settings.removePathLabel", { path: vaultPath })}
-                  onPress={() => patch({ vaultPaths: values.vaultPaths.filter((_, position) => position !== index) })}
-                  style={styles.button}
-                >
-                  <Text style={styles.dangerText}>{t("settings.remove")}</Text>
-                </Pressable>
-              </SettingsRow>
-            ))
+            values.vaultPaths.map((vaultPath, index) => {
+              const label = t("settings.pathLabel", { n: index + 1, name: vaultName(vaultPath, t) });
+              return (
+                <SettingsRow key={vaultPath} label={label}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t("settings.removePathLabel", { path: label })}
+                    onPress={() => patch({ vaultPaths: values.vaultPaths.filter((_, position) => position !== index) })}
+                    style={styles.button}
+                  >
+                    <Text style={styles.dangerText}>{t("settings.remove")}</Text>
+                  </Pressable>
+                </SettingsRow>
+              );
+            })
           )}
           <SettingsRow label={t("settings.addPath")}>
             <View style={styles.addRow}>
@@ -197,7 +200,7 @@ export function ObsidianSettingsScreen({ theme, onBack }: PluginSurfaceProps & {
                 style={styles.input}
                 value={newPath}
                 onChangeText={setNewPath}
-                placeholder="/path/to/vault"
+                placeholder={t("settings.pathPlaceholder")}
                 placeholderTextColor={theme.colors.foregroundMuted}
                 autoCapitalize="none"
                 autoCorrect={false}

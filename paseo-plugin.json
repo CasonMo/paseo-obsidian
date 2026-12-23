@@ -7,6 +7,10 @@
     "zh-CN": {
       "name": "Obsidian 笔记",
       "description": "在 Paseo 里只读浏览 Obsidian vault：跨 vault 全局模糊搜索与 tag 过滤、目录树、链出跳转与历史、大纲/文内查找、外部改动提示、截图渲染"
+    },
+    "fr": {
+      "name": "Notes Obsidian",
+      "description": "Navigateur de coffres Obsidian en lecture seule dans Paseo : recherche floue et par tags multi-coffres, arborescence, liens sortants avec historique, plan et recherche dans la note, alertes de modifications externes, aperçu des images"
     }
   },
   "media": [
