@@ -4,7 +4,7 @@ import { FlatList as RNFlatList, Platform, Pressable, Text, View } from "react-n
 import { LIST_CAP } from "../../shared/contracts";
 import type { NoteSummary, SearchHit } from "../../shared/contracts";
 import { useNotes, useSearch } from "../data";
-import { errorText, useT } from "../i18n";
+import { errorText, useT, vaultName } from "../i18n";
 import { setUiState, useUiState } from "../store";
 import { INDENT, type Styles } from "../styles";
 import { buildTree, flattenTree, type TreeRow } from "../tree";
@@ -108,7 +108,7 @@ export function NoteListColumn({
         ) : null}
         {onBack ? <IconButton label={t("list.backToVaults")} onPress={onBack} text={t("common.back")} styles={styles} /> : null}
         <Text style={[styles.heading, { flex: 1 }]} numberOfLines={1}>
-          {vault.slice(vault.lastIndexOf("/") + 1)}
+          {vaultName(vault, t)}
         </Text>
       </View>
       <View style={styles.toolbar}>
@@ -150,12 +150,18 @@ export function NoteListColumn({
       ) : null}
       {active.isPending ? <Text style={styles.muted}>{t("common.loading")}</Text> : null}
       {active.isError ? <StatusBlock error={active.error} onRetry={() => void active.refetch()} styles={styles} /> : null}
-      {searching && hits?.problem ? <Text style={styles.error}>{errorText(hits.problem, t)}</Text> : null}
-      {searching && hits && !hits.problem ? (
-        <Text style={styles.small}>
-          {t("list.hits", { count: hits.total, n: hits.total })}
-          {hits.truncated ? t("list.hitsTruncated") : ""}
-        </Text>
+      {searching && hits && !search.isError && !search.isPlaceholderData ? (
+        hits.problem ? (
+          <Text style={styles.error}>{errorText(hits.problem, t)}</Text>
+        ) : (
+          <>
+            <Text style={styles.small}>
+              {t("list.hits", { count: hits.total, n: hits.total })}
+              {hits.truncated ? t("list.hitsTruncated") : ""}
+            </Text>
+            {hits.hits.length === 0 ? <Text style={styles.muted}>{t("list.noHits")}</Text> : null}
+          </>
+        )
       ) : null}
       {!searching && data ? (
         <Text style={styles.small}>
@@ -163,7 +169,6 @@ export function NoteListColumn({
           {data.truncated ? t("list.totalTruncated") : ""}
         </Text>
       ) : null}
-      {searching && hits && hits.hits.length === 0 ? <Text style={styles.muted}>{t("list.noHits")}</Text> : null}
       {!searching && data && data.notes.length === 0 ? (
         <Text style={styles.muted}>{t("list.empty")}</Text>
       ) : null}

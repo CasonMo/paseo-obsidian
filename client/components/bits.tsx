@@ -1,5 +1,5 @@
 import { openExternalUrl } from "@getpaseo/plugin/client";
-import { Icon, ScrollView } from "@getpaseo/plugin/client/ui";
+import { Icon, ScrollView, useToast } from "@getpaseo/plugin/client/ui";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ViewStyle } from "react-native";
 import { Platform, Pressable, Text, View } from "react-native";
@@ -95,9 +95,10 @@ const PULL_REQUEST_URL = "https://github.com/CasonMo/paseo-obsidian/pulls";
 /** 开源共创展示条：提 Issue / 提 PR / 关闭；关闭状态由调用方写入 device 级 store。 */
 export function CommunityBanner({ styles, onDismiss }: { styles: Styles; onDismiss: () => void }) {
   const t = useT();
+  const toast = useToast();
   const open = (url: string) => {
-    void openExternalUrl(url).catch((error) => {
-      console.error("Failed to open community link", error);
+    void openExternalUrl(url).catch(() => {
+      toast.error(t("community.openFailed"));
     });
   };
   return (

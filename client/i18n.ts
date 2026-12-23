@@ -10,24 +10,21 @@ export function useT(): T {
   return useTranslation(messages).t as T;
 }
 
-// 带参 server 错误码 → 占位符名（模块级只存 key，不存译文）。
-const ERR_ARG: Record<string, string> = {
-  "err.fs": "code",
-  "err.note-too-large": "mb",
-  "err.image-too-large": "mb",
-};
+export function vaultName(path: string, t: T): string {
+  const name = path.split(/[\\/]/).filter(Boolean).pop();
+  return name && !/^(?:[A-Za-z]:|~|\.{1,2})$/.test(name) ? name : t("vault.heading");
+}
 
-/** server/客户端错误以稳定码回传（err.<key>[:arg]）；按当前语言还原，未知 key 或无码原文透传。 */
 export function errorText(raw: unknown, t: T): string {
-  const message = raw instanceof Error ? raw.message : String(raw);
-  if (!message.startsWith("err.")) return message;
-  const colon = message.indexOf(":");
-  const key = colon < 0 ? message : message.slice(0, colon);
-  const arg = colon < 0 ? null : message.slice(colon + 1);
-  try {
-    return arg === null ? t(key) : t(key, { [ERR_ARG[key] ?? "code"]: arg });
-  } catch {
-    // 未知 key（SDK 会抛错）兜底原文，不炸渲染。
-    return message;
+  const message = raw instanceof Error ? raw.message : raw;
+  if (typeof message !== "string" || !message.startsWith("err.")) return t("err.unknown");
+  const [key, arg, extra] = message.split(":");
+  if (extra !== undefined || !Object.hasOwn(resources.en.err, key.slice(4))) return t("err.unknown");
+  if (key === "err.fs") {
+    return arg && /^E[A-Z0-9_]{1,20}$/.test(arg) ? t(key, { code: arg }) : t("err.unknown");
   }
+  if (key === "err.note-too-large" || key === "err.image-too-large") {
+    return arg && /^\d{1,4}$/.test(arg) ? t(key, { mb: arg }) : t("err.unknown");
+  }
+  return arg === undefined ? t(key) : t("err.unknown");
 }
